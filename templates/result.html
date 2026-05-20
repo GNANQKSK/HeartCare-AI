@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Prediction Result</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+
+            background:
+            linear-gradient(
+            135deg,
+            #1f1f1f,
+            #3b3b3b,
+            #4a4a4a,
+            #2b2b2b
+            );
+
+            background-size:400% 400%;
+
+            animation:bgAnimation 10s ease infinite;
+
+            min-height:100vh;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            padding:30px;
+        }
+
+        @keyframes bgAnimation{
+
+            0%{
+                background-position:0% 50%;
+            }
+
+            50%{
+                background-position:100% 50%;
+            }
+
+            100%{
+                background-position:0% 50%;
+            }
+
+        }
+
+        .container{
+
+            width:100%;
+            max-width:1000px;
+
+            background:rgba(255,255,255,0.12);
+
+            backdrop-filter:blur(12px);
+
+            border-radius:25px;
+
+            padding:40px;
+
+            color:white;
+
+            box-shadow:0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        h1{
+
+            text-align:center;
+
+            margin-bottom:20px;
+
+            font-size:42px;
+        }
+
+        .confidence{
+
+            text-align:center;
+
+            font-size:24px;
+
+            margin-top:10px;
+        }
+
+        .reason{
+
+            text-align:center;
+
+            margin-top:15px;
+
+            font-size:18px;
+
+            line-height:1.6;
+        }
+
+        .section{
+
+            margin-top:35px;
+        }
+
+        .section h2{
+
+            margin-bottom:15px;
+
+            color:#00d9ff;
+
+            font-size:28px;
+        }
+
+        ul{
+
+            padding-left:25px;
+        }
+
+        li{
+
+            margin-bottom:12px;
+
+            line-height:1.7;
+
+            font-size:17px;
+        }
+
+        .btn-area{
+
+            text-align:center;
+
+            margin-top:35px;
+        }
+
+        .btn{
+
+            display:inline-block;
+
+            padding:15px 35px;
+
+            border-radius:50px;
+
+            background:
+            linear-gradient(to right,#00c6ff,#0072ff);
+
+            color:white;
+
+            text-decoration:none;
+
+            font-size:18px;
+
+            font-weight:bold;
+
+            transition:0.3s;
+        }
+
+        .btn:hover{
+
+            transform:scale(1.05);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1 style="color:{{ color }};">
+
+            {{ result }}
+
+        </h1>
+
+        <div class="confidence">
+
+            Confidence: {{ proba }}%
+
+        </div>
+
+        <div class="reason">
+
+            <b>Reason:</b> {{ reason_text }}
+
+        </div>
+
+        <div class="section">
+
+            <h2>
+                🥗 Recommended Diet
+            </h2>
+
+            <ul>
+
+                {% for item in food_suggestions %}
+
+                    <li>{{ item }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <div class="section">
+
+            <h2>
+                🏃 Recommended Exercises
+            </h2>
+
+            <ul>
+
+                {% for item in exercise_suggestions %}
+
+                    <li>{{ item }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <div class="section">
+
+            <h2>
+                🧘 Lifestyle Suggestions
+            </h2>
+
+            <ul>
+
+                {% for item in lifestyle_suggestions %}
+
+                    <li>{{ item }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <div class="btn-area">
+
+            <a href="/" class="btn">
+
+                🔙 Go Back
+
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
